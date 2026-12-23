@@ -1,7 +1,8 @@
-from fastapi import FastAPI
-from fastapi.responses import  HTMLResponse
+from fastapi import FastAPI,Request
+from fastapi.templating import Jinja2Templates
+# from fastapi.responses import  HTMLResponse
 app = FastAPI()
-
+templates = Jinja2Templates(directory="templates")
 
 posts: list[dict] = [
     {
@@ -20,9 +21,13 @@ posts: list[dict] = [
     },
 ]
 
-@app.get("/",response_class = HTMLResponse)
-def home():
-    return f"<h1>{posts[0]['title']}</h1>"
+@app.get("/",include_in_schema=False)
+def home(request:Request):
+    return templates.TemplateResponse(
+        request,
+        "home.html",
+        {"posts":posts,"title":"Home"},
+        )
 @app.get("/about")
 def introduction():
     return  {"Message":"Welcome to my Blog! This is a simple FastAPI application that serves as a personal blog. Here, you can find various articles and posts about different topics. Stay tuned for more updates!"}

@@ -1,0 +1,8 @@
+{% extends "layout.html"  %}
+{% block content %}
+        {# jinja2 allows us to access the dictionary values using the dot notation #}
+        {%for post in posts%}
+            <h1>{{post.title}}</h1> 
+            <p>{{post.content}}</p>
+        {%endfor%}
+{% endblock content%}
